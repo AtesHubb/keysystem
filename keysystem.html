@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AtesHub Random Key Generator</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #1e1e1e, #ff5500);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  h1 {
+    text-shadow: 0 0 10px #ff5500;
+    margin-bottom: 20px;
+  }
+  #keyDisplay {
+    font-size: 3rem;
+    font-weight: bold;
+    background: rgba(255, 85, 0, 0.8);
+    padding: 20px 40px;
+    border-radius: 15px;
+    user-select: all;
+    box-shadow: 0 0 15px #ff5500;
+    letter-spacing: 0.3em;
+  }
+  button {
+    margin-top: 30px;
+    background: #ff5500;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff3300;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #ff3300;
+  }
+</style>
+</head>
+<body>
+  <h1>🔥 AtesHub Key Generator 🔥</h1>
+  <div id="keyDisplay">LOADING...</div>
+  <button id="generateBtn">Generate New Key</button>
+
+  <script>
+    function generateKey(length = 8) {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let key = '';
+      for(let i = 0; i < length; i++) {
+        key += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return key;
+    }
+
+    const keyDisplay = document.getElementById('keyDisplay');
+    const generateBtn = document.getElementById('generateBtn');
+
+    function updateKey() {
+      const newKey = generateKey();
+      keyDisplay.textContent = newKey;
+    }
+
+    // Generate key on page load after a short loading animation
+    window.onload = () => {
+      setTimeout(() => {
+        updateKey();
+      }, 3000); // 3 seconds loading
+    };
+
+    generateBtn.addEventListener('click', () => {
+      updateKey();
+    });
+  </script>
+</body>
+</html>
